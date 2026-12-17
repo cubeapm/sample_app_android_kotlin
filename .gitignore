@@ -1,0 +1,17 @@
+# Gradle and Android Studio
+.gradle/
+build/
+.idea/
+.kotlin/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Machine-specific settings, may contain tokens
+local.properties
+
+# Backend
+node_modules/
+
+.DS_Store

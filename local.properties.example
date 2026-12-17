@@ -1,0 +1,12 @@
+# Copy to local.properties and adjust. local.properties is not committed.
+
+# Path to the Android SDK. Android Studio fills this in; set it when building
+# from the command line without ANDROID_HOME.
+#sdk.dir=/Users/you/Library/Android/sdk
+
+# Where the app reaches the sample backend. The default works with
+# `make run`, which forwards the device's port 8000 to your machine
+# (adb reverse tcp:8000 tcp:8000). Change it only to use another backend; a
+# plain-HTTP host must also be added to
+# app/src/main/res/xml/network_security_config.xml.
+#backend.url=http://localhost:8000
