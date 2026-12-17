@@ -10,3 +10,10 @@
 # plain-HTTP host must also be added to
 # app/src/main/res/xml/network_security_config.xml.
 #backend.url=http://localhost:8000
+
+# New Relic agent. The app token is the license key of the app registered in
+# CubeAPM (Mobile > Settings > Apps). The collector address is the domain name
+# of your CubeAPM server, without https://; the agent sends data to
+# https://<collectorAddress>:443.
+newrelic.appToken=
+newrelic.collectorAddress=

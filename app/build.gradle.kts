@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.newrelic)
 }
 
 // Settings that differ per machine live in local.properties (not committed).
@@ -28,6 +29,10 @@ android {
         // `make run` forwards the device's localhost:8000 to your machine with
         // `adb reverse`, so the same URL works on emulators and USB devices.
         buildConfigField("String", "BACKEND_URL", "\"${localProp("backend.url", "http://localhost:8000")}\"")
+
+        // New Relic agent settings, see local.properties.example.
+        buildConfigField("String", "NEW_RELIC_APP_TOKEN", "\"${localProp("newrelic.appToken", "")}\"")
+        buildConfigField("String", "NEW_RELIC_COLLECTOR", "\"${localProp("newrelic.collectorAddress", "")}\"")
     }
 
     buildFeatures {
@@ -47,4 +52,5 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.okhttp)
+    implementation(libs.newrelic.agent)
 }

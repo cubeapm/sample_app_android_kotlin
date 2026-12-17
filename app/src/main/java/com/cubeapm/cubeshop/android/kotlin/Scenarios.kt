@@ -3,6 +3,7 @@ package com.cubeapm.cubeshop.android.kotlin
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.newrelic.agent.android.NewRelic
 
 /**
  * Everything the app can be asked to do on purpose, to show how each case looks
@@ -51,13 +52,20 @@ object ScenarioRunner {
                 Log.i(TAG, "info log from the logs scenario")
                 Log.w(TAG, "warning log from the logs scenario")
                 Log.e(TAG, "error log from the logs scenario")
-                "Wrote 4 logs"
+                // The New Relic plugin sends android.util.Log calls like the
+                // ones above as logs. To add attributes of your own, use the
+                // agent's log API.
+                NewRelic.logAttributes(
+                    mapOf("level" to "INFO", "message" to "log with attributes", "scenario" to "logs", "attempt" to 1),
+                )
+                "Wrote 5 logs"
             }
             Scenario.HANDLED_EXCEPTION -> try {
                 "not a number".toInt()
                 "No exception"
             } catch (e: NumberFormatException) {
                 Log.w(TAG, "could not parse quantity", e)
+                NewRelic.recordHandledException(e, mapOf("input" to "not a number"))
                 "Caught ${e.javaClass.simpleName}"
             }
             Scenario.CRASH -> {
